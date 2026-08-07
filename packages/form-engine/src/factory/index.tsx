@@ -35,7 +35,8 @@ export class FormItemFactory {
 
         const formItemProps: FormItemProps = {
             ...formField,
-            readOnly: readOnly,
+            // 字段级只读（如审批节点配置的字段权限）优先于预览模式只读
+            readOnly: formField.readOnly || readOnly,
             name: formField.code,
             label: formField.name
         };

@@ -33,6 +33,8 @@ export interface FormField {
     hidden: boolean;
     // 是否必填
     required: boolean;
+    // 是否只读（字段级权限，如审批节点配置的字段只读）
+    readOnly?: boolean;
     // 默认值
     defaultValue?: string;
     // 输入提示
